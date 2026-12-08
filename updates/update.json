@@ -1,6 +1,6 @@
 {
-  "version": "0.1.2",
-  "url": "https://github.com/eOsprey/dap-studio-release/releases/download/v0.1.2/DapStudio-Setup-0.1.2-win64.exe",
-  "sha256": "ad73d927f4f44139cc610855f7350bbf46e1be141f3e1c45f9c6d805cedc917c",
-  "notes": "启用公开更新服务，支持发布者内置多源检查、失败回退、安装包 SHA-256 校验和取消。"
+  "version": "0.1.3",
+  "url": "https://github.com/eOsprey/dap-studio-release/releases/download/v0.1.3/DapStudio-Setup-0.1.3-win64.exe",
+  "sha256": "fac0e114458182f840bd52cd63c2653ac70a586f1459499411c8395683bf7197",
+  "notes": "安装开始时自动请求旧程序正常退出，保留设备任务退出保护；支持公开多源检查、失败回退及安装包 SHA-256 校验。"
 }
