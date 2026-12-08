@@ -1,0 +1,117 @@
+[
+  {
+    "id": "overview",
+    "title": "01  快速入门",
+    "group": "开始使用"
+  },
+  {
+    "id": "dap",
+    "title": "02  DAP 连接与烧录",
+    "group": "编程与调试"
+  },
+  {
+    "id": "pack",
+    "title": "03  CMSIS-Pack 与 FLM",
+    "group": "编程与调试"
+  },
+  {
+    "id": "optionbytes",
+    "title": "04  选项字节与保护配置",
+    "group": "编程与调试"
+  },
+  {
+    "id": "debug",
+    "title": "05  RTT、GDB 与 SWO",
+    "group": "编程与调试"
+  },
+  {
+    "id": "keil",
+    "title": "06  Keil 虚拟调试器",
+    "group": "编程与调试"
+  },
+  {
+    "id": "wch",
+    "title": "07  WCH-Link 烧录与调试",
+    "group": "编程与调试"
+  },
+  {
+    "id": "serial",
+    "title": "08  串口终端",
+    "group": "通信与协议"
+  },
+  {
+    "id": "network",
+    "title": "09  TCP / UDP 网络",
+    "group": "通信与协议"
+  },
+  {
+    "id": "mqtt",
+    "title": "10  MQTT 测试服务器",
+    "group": "通信与协议"
+  },
+  {
+    "id": "modbus",
+    "title": "11  Modbus 点位与轮询",
+    "group": "通信与协议"
+  },
+  {
+    "id": "can",
+    "title": "12  CAN / CAN-FD 与 CANopen",
+    "group": "通信与协议"
+  },
+  {
+    "id": "ethercat",
+    "title": "13  EtherCAT 与 ESI / ENI",
+    "group": "通信与协议"
+  },
+  {
+    "id": "ymodem",
+    "title": "14  YMODEM 文件传输",
+    "group": "通信与协议"
+  },
+  {
+    "id": "vofa",
+    "title": "15  示波器、变量与三维位姿",
+    "group": "采集与分析"
+  },
+  {
+    "id": "logic",
+    "title": "16  逻辑分析仪",
+    "group": "采集与分析"
+  },
+  {
+    "id": "systemview",
+    "title": "17  SystemView 实时分析",
+    "group": "采集与分析"
+  },
+  {
+    "id": "camera",
+    "title": "18  摄像头、拍照与录像",
+    "group": "采集与分析"
+  },
+  {
+    "id": "merge",
+    "title": "19  固件合并",
+    "group": "文件、集成与维护"
+  },
+  {
+    "id": "compare",
+    "title": "20  固件比较",
+    "group": "文件、集成与维护"
+  },
+  {
+    "id": "streams",
+    "title": "21  数据流转发",
+    "group": "文件、集成与维护"
+  },
+  {
+    "id": "mcp",
+    "title": "22  MCP 自动化服务",
+    "group": "文件、集成与维护"
+  },
+  {
+    "id": "update",
+    "title": "23  软件更新与版本",
+    "group": "文件、集成与维护"
+  }
+]

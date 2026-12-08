@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="24" viewBox="0 0 72 24" role="img" aria-label="Qt: 6.8">
+  <title>Qt: 6.8</title>
+  <clipPath id="shape"><rect width="72" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#shape)"><path fill="#283d4f" d="M0 0h32v24H0z"/><path fill="#398340" d="M32 0h40v24H32z"/></g>
+  <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle"><text x="16.0" y="16">Qt</text><text x="52.0" y="16">6.8</text></g>
+</svg>

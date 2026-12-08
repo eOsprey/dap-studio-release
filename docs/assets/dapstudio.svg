@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">DapStudio</title>
+  <desc id="desc">A microchip with a signal trace for embedded debugging and analysis.</desc>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#182d3d"/>
+  <g fill="none" stroke="#86bccc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="32" y="32" width="64" height="64" rx="12"/>
+    <path d="M48 20v12m16-12v12m16-12v12M48 96v12m16-12v12m16-12v12M20 48h12M20 64h12M20 80h12m64-32h12M96 64h12M96 80h12"/>
+    <path d="M43 68h11l8-19 12 32 7-13h4" stroke="#e0eef4"/>
+  </g>
+</svg>
