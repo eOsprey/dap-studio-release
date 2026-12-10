@@ -14,7 +14,7 @@
 <p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="#功能一览">功能一览</a> · <a href="#快速开始">快速开始</a> ·
+  <a href="#功能一览">功能一览</a> · <a href="#协议支持范围">协议支持范围</a> · <a href="#快速开始">快速开始</a> ·
   <a href="#使用手册">文档</a>
 </p>
 
@@ -60,6 +60,33 @@ DapStudio 将 CMSIS-DAP 烧录与调试、串口和网络通信、实时波形�
 - 无线 elaphureLink 需要兼容 v1.x 长度封装协议的固件，默认端口为 `3240`。
 - CAN 硬件连接需要兼容的自定义 TCP 桥接端；EtherCAT 提供被动分析，实时抓包需 Npcap / WinPcap 兼容运行库。
 - MQTT Broker 面向开发联调，采用单账号认证。逻辑分析仪、WCH-Link、SystemView 等工具的设备与验证范围以各自文档为准。
+
+## 协议支持范围
+
+DapStudio 按下表提供通信、解析或分析功能。这里的“支持”限定于列出的版本、角色和功能，不表示完整实现相关标准，也不表示已取得协议组织或设备厂商的符合性认证。连接条件、操作步骤与结果判断见各模块手册。
+
+| 协议 / 数据格式 | 角色与支持能力 | 主要条件与限制 |
+| --- | --- | --- |
+| [CMSIS-DAP](docs/help/dap.md) | 主机端通过 v1 HID / v2 Bulk 连接探针，使用 SWD / JTAG 调试和烧录 | 需要兼容探针、正确接线及匹配器件的 Pack / FLM；支持探针协议不等于支持所有芯片。 |
+| [SEGGER RTT / GDB RSP / SWO](docs/help/debug.md) | RTT Up / Down 通道读写、GDB Remote Server、CoreSight / ITM 分析 | RTT 需要目标固件中的控制块；断点 / 观察点受硬件槽位限制；当前 GDB 服务不提供 vFlash 下载。 |
+| [TCP / UDP](docs/help/network.md) | 网络端点之间的原始数据收发 | 应用层报文格式由通信双方约定；连接或发送成功仍需结合对端实际接收结果判断。 |
+| [MQTT 3.1.1](docs/help/mqtt.md) | 测试 Broker，支持 QoS 0/1/2、保留消息、遗嘱、持久会话、认证及 TLS | 面向开发联调，采用单账号认证；客户端须使用匹配的协议版本和安全配置。 |
+| [Modbus RTU / TCP](docs/help/modbus.md) | 主站 / 客户端读写、轮询和地址扫描；功能码 01/02/03/04/05/06/15/16（十进制） | 地址使用 PDU 的 0 基地址；设备寄存器表、字节序和缩放需单独核对。 |
+| [CAN / CAN-FD / CANopen](docs/help/can.md) | CAN 报文收发；EDS / DCF、PDO 与 SDO expedited / segmented 会话分析 | 实际收发需要自定义 TCP 桥接端；CANopen 为被动分析，不提供主站控制、SDO block 重组或 CANopen FD 分析。 |
+| [EtherCAT](docs/help/ethercat.md) | 被动抓包、数据报解析、PCAP / PCAPNG 导入及 ESI / ENI XML 编辑 | 不提供主站控制；尚未提供 CoE / SoE / FoE / EoE 会话重组；XML 编辑不等于完整 XSD 校验。 |
+| [VOFA+ 数据格式](docs/help/vofa.md) | FireWater / JustFloat 数据解析；RawData 原始字节查看 | 兼容相应数据格式，无需安装 VOFA+；RawData 不产生波形采样数据，普通日志不会自动变成数值波形。 |
+| [SEGGER SystemView 事件流](docs/help/systemview.md) | RTT、UART、IP Recorder 采集及录制文件分析 | 目标需要输出兼容事件流；普通 RTT 日志不是 SystemView 数据，统计结果受事件缺失和目标时钟配置影响。 |
+| [YMODEM](docs/help/ymodem.md) | 独立串口文件发送 / 接收，使用 CRC16 和 1K 数据块 | 对端须进入匹配的传输模式；文件传输完成不等于 Bootloader 已完成烧录和启动。 |
+| [UART / SPI / I²C / SWD 等波形解码](docs/help/logic.md) | 对逻辑分析仪采集的数字波形进行协议分析 | 解码依赖采样率、通道和协议参数；采集能力由所选 WCH / LA2016 后端决定。 |
+| [MCP](docs/help/mcp.md) / [数据流](docs/help/streams.md) | Streamable HTTP MCP 工具调用；带令牌认证的数据流订阅 | 工具以实际能力查询结果为准；数据流 TCP 封装为 DapStudio 自定义协议，订阅本身不启动采集。 |
+
+表中的标准协议、第三方数据格式和 DapStudio 自定义接口分别按对应文档实现，不能因使用同一传输方式就视为相互兼容。例如，自定义 CAN TCP 桥接不能直接替代任意 USB-CAN 厂商协议；MCU 定时采样的 DSP1 是 DapStudio 自定义格式，与 SEGGER RTT-Plus 不兼容。
+
+**验证范围：** 演示数据、模拟回环和离线解析测试用于验证相应的软件行为，不能代替实机通信或标准符合性测试。设备兼容性应结合应用版本、设备型号、固件版本、连接参数和实际收发结果判断；未列明的设备与扩展能力不作兼容性承诺。
+
+**名称与许可：** 协议、产品和厂商名称用于标识通信对象、数据格式及兼容范围，不表示官方授权、合作或背书。第三方代码、运行库、目标端 SDK、驱动及器件包的许可需分别核对；协议支持表不授予这些软件的使用或再分发许可。已包含组件及安装包声明见[第三方组件说明](third_party/THIRD_PARTY_NOTICES.md)和[分发许可说明](packaging/THIRD-PARTY.md)。
+
+**规范与格式参考：** [Arm CMSIS-DAP](https://arm-software.github.io/CMSIS-DAP/latest/index.html) · [OASIS MQTT 3.1.1](https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html) · [Modbus 规范与实现指南](https://www.modbus.org/modbus-specifications) · [CiA CANopen SDO](https://www.can-cia.org/can-knowledge/sdo-protocol) · [Beckhoff EtherCAT 数据报](https://infosys.beckhoff.com/content/1033/tc3_io_intro/1257993099.html) · [SEGGER SystemView](https://www.segger.com/products/development-tools/systemview/) · [VOFA+ FireWater](https://www.vofa.plus/docs/learning/dataengines/firewater/) / [JustFloat](https://www.vofa.plus/docs/learning/dataengines/justfloat/)。这些资料说明协议或格式本身，DapStudio 的实现范围以上表和模块手册为准。
 
 ## 快速开始
 

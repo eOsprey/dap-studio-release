@@ -1,5 +1,13 @@
 # DapStudio Windows runtime notices
 
+Protocol and product names in DapStudio describe communication and data-format
+compatibility, not certification, vendor affiliation, or endorsement. Protocol
+support does not grant rights to third-party implementations or target-side SDKs.
+This file covers the redistributed software components and their license terms;
+it does not grant a license for DapStudio itself. The component overview and source
+attributions are in `THIRD_PARTY_NOTICES.md`, included alongside this file in the
+installer.
+
 This package dynamically links the unmodified Qt 6.8.3 MinGW Windows x64 libraries
 Core, Gui, Widgets, Network, SerialPort, HttpServer, WebSockets, Svg and Multimedia, along with
 their deployed Qt plugins. Qt copyright belongs to The Qt Company Ltd. and other
