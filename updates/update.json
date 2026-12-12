@@ -1,6 +1,6 @@
 {
-  "version": "0.1.3",
-  "url": "https://github.com/eOsprey/dap-studio-release/releases/download/v0.1.3/DapStudio-Setup-0.1.3-win64.exe",
-  "sha256": "fac0e114458182f840bd52cd63c2653ac70a586f1459499411c8395683bf7197",
-  "notes": "安装开始时自动请求旧程序正常退出，保留设备任务退出保护；支持公开多源检查、失败回退及安装包 SHA-256 校验。"
+  "version": "0.1.4",
+  "url": "https://github.com/eOsprey/dap-studio-release/releases/download/v0.1.4/DapStudio-Setup-0.1.4-win64.exe",
+  "sha256": "8a0ad2c3ddd85b2be8dfa8d00f73d9ea837e635ae48ecf3dd1af2163f9d13400",
+  "notes": "- 修复 Keil 提前选择 DapStudio 调试器时插件加载失败的问题。\n- 软件更新窗口支持离线查看版本历史与更新要点。\n- 统一程序内版本记录与在线更新清单的发布说明。\n- 更新 Windows 程序与任务栏的透明鱼鹰图标。"
 }
