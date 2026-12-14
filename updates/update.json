@@ -1,6 +1,6 @@
 {
-  "version": "0.1.4",
-  "url": "https://github.com/eOsprey/dap-studio-release/releases/download/v0.1.4/DapStudio-Setup-0.1.4-win64.exe",
-  "sha256": "8a0ad2c3ddd85b2be8dfa8d00f73d9ea837e635ae48ecf3dd1af2163f9d13400",
-  "notes": "- 修复 Keil 提前选择 DapStudio 调试器时插件加载失败的问题。\n- 软件更新窗口支持离线查看版本历史与更新要点。\n- 统一程序内版本记录与在线更新清单的发布说明。\n- 更新 Windows 程序与任务栏的透明鱼鹰图标。"
+  "version": "0.1.5",
+  "url": "https://github.com/eOsprey/dap-studio-release/releases/download/v0.1.5/DapStudio-Setup-0.1.5-win64.exe",
+  "sha256": "747da5d81e0c3633eae54b5b781e11167f4a77629428ff1912781451455d0d12",
+  "notes": "- 新增可拖放分屏的工作台工程，支持布局、工具参数与资源引用的保存和恢复。\n- 新增统一设备管理与跨界面、MCP 的共享占用检查，支持数据流联合录制和离线回放。\n- 新增可视化自动测试编排，支持嵌套循环、条件分支、跨步骤变量和执行报告。\n- 新增自定义协议解析、Modbus 模拟从机、CAN DBC 解码、固件空间分析、分析计算与 MCU 故障中心，优化串口和网络日志。"
 }
