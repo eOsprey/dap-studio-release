@@ -35,6 +35,13 @@ DapStudio 将 CMSIS-DAP 烧录与调试、串口和网络通信、实时波形�
 
 ## 功能一览
 
+[自定义协议解析](docs/help/protocol.md)支持离线 HEX 及串口、RTT、网络数据流的组帧与字段解码；[Modbus 模拟从机](docs/help/modbus-slave.md)提供四类可编辑数据区、TCP 服务端与 RTU 从机，便于独立主站联调。
+
+通过[工作台工程](docs/help/overview.md)保存常用设备配置，使用[自动测试序列](docs/help/sequence.md)进行构建、收发与断言，并用[联合录制](docs/help/streams.md)保留联调记录。遇到 Cortex-M 异常时，可从 **工具 → [MCU 故障分析中心](docs/help/debug.md)** 读取已暂停的现场或离线解析寄存器日志。
+
+开发辅助工具包括 [ELF / AXF 固件空间分析](docs/help/space.md)（节占用、符号排行、基线差异及 JSON 报告）和 [计算工具箱](docs/help/calculator.md)（进制、字节序、CRC、定时器、波特率、分压和 ADC）。串口及 DAP 界面列表刷新在后台执行。
+
+
 | 工具 | 主要能力 |
 | --- | --- |
 | <img src="src/assets/toolbar/burn.svg" width="24" alt=""> **DAP 烧录** | CMSIS-DAP v1 HID / v2 Bulk、SWD / JTAG、USB / elaphureLink 接入；BIN、Intel HEX、ELF32 固件；擦除、编程与回读校验。 |

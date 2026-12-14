@@ -113,5 +113,35 @@
     "id": "update",
     "title": "23  软件更新与版本",
     "group": "文件、集成与维护"
+  },
+  {
+    "id": "sequence",
+    "title": "24  自动测试序列",
+    "group": "文件、集成与维护"
+  },
+  {
+    "id": "space",
+    "title": "25  固件空间分析",
+    "group": "开发辅助"
+  },
+  {
+    "id": "calculator",
+    "title": "26  计算工具箱",
+    "group": "开发辅助"
+  },
+  {
+    "id": "protocol",
+    "title": "27  自定义协议解析",
+    "group": "通信与协议"
+  },
+  {
+    "id": "modbus-slave",
+    "title": "28  Modbus 模拟从机",
+    "group": "通信与协议"
+  },
+  {
+    "id": "workspace",
+    "title": "29  分屏、工程与设备管理",
+    "group": "文件、集成与维护"
   }
 ]
