@@ -55,8 +55,9 @@ These annotated guides ship with the application and use Chinese labels. Empty l
 
 ### Devices and scope
 
-- The current development and validation environment is **Windows 10/11 x64**. The repository includes Windows-specific dependencies and build scripts.
-- CMSIS-DAP v1 uses the system HID driver. v2 Bulk typically requires WinUSB on the corresponding **Bulk interface**. Keep the original drivers for other composite-device interfaces, such as serial ports and mass storage.
+- Use the `win64.exe` installer on **Windows 10/11 x64**. On **Apple Silicon Macs running macOS 15 or later**, choose a release with a `macos-arm64.dmg` test build and drag DapStudio to Applications. macOS may block the ad hoc signed, unnotarized app. Automatic updates are Windows-only.
+- The Mac build uses HIDAPI and libusb. CMSIS-DAP programming, RTT and SWO have simulator coverage and still need hardware validation. Keil bridging, WCH-Link and camera tools are unavailable.
+- On Windows, CMSIS-DAP v1 uses the system HID driver. v2 Bulk typically requires WinUSB on the corresponding **Bulk interface**. Keep the original drivers for other composite-device interfaces, such as serial ports and mass storage.
 - Wireless elaphureLink requires firmware compatible with the v1.x length-framed protocol; the default port is `3240`.
 - CAN hardware communication requires a compatible custom TCP bridge. EtherCAT provides passive analysis; live capture requires an Npcap / WinPcap-compatible runtime.
 - The MQTT broker is intended for development testing and supports one authentication account. See individual documents for supported logic analyzers, WCH-Link devices, SystemView targets, and validation coverage.
@@ -92,7 +93,7 @@ Standard protocols, third-party data formats, and custom DapStudio interfaces fo
 
 ### Run the application
 
-Download the Windows x64 installer from the [GitHub release repository](https://github.com/eOsprey/dap-studio-release/releases/latest). It also hosts the Chinese and English project introductions and illustrated user manual; access to the private source repository is not required.
+Download the Windows x64 installer or, where available, the Apple Silicon DMG from the [GitHub release repository](https://github.com/eOsprey/dap-studio-release/releases/latest). It also hosts the Chinese and English project introductions and illustrated user manual; access to the private source repository is not required.
 
 If you have a Windows installer, install it and launch DapStudio from the Start menu. You can also run `DapStudio.exe` from a portable package or a local Debug build; keep its DLLs, models, and Qt plugin directories alongside it.
 
@@ -117,6 +118,6 @@ Open the **MCP** page to start the service and generate a client configuration. 
 
 ## Licensing and third-party components
 
-This repository provides Windows installers and user documentation for DapStudio. No separate project license has been granted. Third-party components retain their own licenses; the installer includes their notices and license texts.
+This repository provides Windows and macOS downloads and user documentation for DapStudio. No separate project license has been granted. Third-party components retain their own licenses; the installer includes their notices and license texts.
 
-[Third-party notices](third_party/THIRD_PARTY_NOTICES.md) · [Distribution notices](packaging/THIRD-PARTY.md)
+[Third-party notices](third_party/THIRD_PARTY_NOTICES.md) · [Windows](packaging/THIRD-PARTY.md) · [macOS](packaging/THIRD-PARTY-macOS.md)

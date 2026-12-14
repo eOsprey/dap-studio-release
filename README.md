@@ -62,8 +62,9 @@ DapStudio 将 CMSIS-DAP 烧录与调试、串口和网络通信、实时波形�
 
 ### 设备与使用范围
 
-- 当前开发与验证环境为 **Windows 10/11 x64**，仓库包含 Windows 专用依赖与构建脚本。
-- CMSIS-DAP v1 使用系统 HID 驱动；v2 Bulk 通常需要为对应的 **Bulk 接口**安装 WinUSB。复合设备的串口、U 盘等接口应保留原驱动。
+- **Windows 10/11 x64** 使用 `win64.exe` 安装包。**Apple Silicon Mac（macOS 15 及以上）** 请在提供 `macos-arm64.dmg` 的版本中下载测试版，打开后把应用拖入“应用程序”。Mac 包使用临时签名，未经 Apple 公证，系统可能阻止打开。在线更新仅适用于 Windows。
+- Mac 版使用 HIDAPI 和 libusb，CMSIS-DAP 烧录、RTT 和 SWO 已接入模拟测试，USB 探针与目标板仍需实测。Keil 桥接、WCH-Link 和摄像头暂不可用。
+- Windows 上 CMSIS-DAP v1 使用系统 HID 驱动，v2 Bulk 通常需要为对应的 **Bulk 接口**安装 WinUSB。复合设备的串口、U 盘等接口应保留原驱动。
 - 无线 elaphureLink 需要兼容 v1.x 长度封装协议的固件，默认端口为 `3240`。
 - CAN 硬件连接需要兼容的自定义 TCP 桥接端；EtherCAT 提供被动分析，实时抓包需 Npcap / WinPcap 兼容运行库。
 - MQTT Broker 面向开发联调，采用单账号认证。逻辑分析仪、WCH-Link、SystemView 等工具的设备与验证范围以各自文档为准。
@@ -99,7 +100,7 @@ DapStudio 按下表提供通信、解析或分析功能。这里的“支持”�
 
 ### 运行应用
 
-从 [GitHub 发布仓库](https://github.com/eOsprey/dap-studio-release/releases/latest)下载 Windows x64 安装包。该仓库同时提供中英文项目介绍和图文使用手册，下载无需访问私有源码仓库。
+从 [GitHub 发布仓库](https://github.com/eOsprey/dap-studio-release/releases/latest)下载对应平台的安装包。Mac 测试版文件名以 `-macos-arm64.dmg` 结尾，早期版本仅提供 Windows 下载。该仓库同时提供中英文项目介绍和图文使用手册，下载无需访问私有源码仓库。
 
 如已取得 Windows 安装包，安装后从开始菜单打开 DapStudio。便携目录和本机 Debug 目录中可直接运行 `DapStudio.exe`，请保留同目录的 DLL、模型及 Qt 插件目录。
 
@@ -124,6 +125,6 @@ DapStudio 按下表提供通信、解析或分析功能。这里的“支持”�
 
 ## 许可与第三方组件
 
-本仓库提供 DapStudio 的 Windows 安装包与使用说明。项目许可尚未单独授予；第三方组件遵循各自许可，安装包中附有完整声明与许可文本。
+本仓库提供 DapStudio 的 Windows 和 macOS 下载与使用说明。项目许可尚未单独授予；第三方组件遵循各自许可，安装包中附有完整声明与许可文本。
 
-[Third-party notices](third_party/THIRD_PARTY_NOTICES.md) · [Distribution notices](packaging/THIRD-PARTY.md)
+[Third-party notices](third_party/THIRD_PARTY_NOTICES.md) · [Windows](packaging/THIRD-PARTY.md) · [macOS](packaging/THIRD-PARTY-macOS.md)
